@@ -156,6 +156,10 @@ docs/
 Camera/FOV research is in [`docs/exploration.md`](exploration.md). The reference implementations
 it draws on:
 
+- [VISE](https://github.com/letilav0/VISE): plugin runtime, public SDK, function hooks,
+  keyboard events, logging and HUD overlay.
+- [protagonist-swap-mod](https://github.com/Sweet-Victory/protagonist-swap-mod): hook and UI
+  patterns used as a reference.
 - [VI-FirstPerson](https://github.com/erfet/VI-FirstPerson) (MIT): requested-mode switching,
   final-frame FOV hook and guard.
 - the `first_person_native` plugin (MIT): the original camera-field offsets and RVAs.

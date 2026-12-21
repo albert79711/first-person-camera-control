@@ -27,8 +27,8 @@ script camera.
 
 - The title build **1.0.2.1** (PE timestamp `1794606036`).
 - Windows x64.
-- VISE with the in-game overlay enabled. The menu and its keyboard controls are drawn and
-  delivered through VISE.
+- [VISE](https://github.com/letilav0/VISE) with the in-game overlay enabled. The menu and its
+  keyboard controls are drawn and delivered through VISE.
 
 No game files are included. You need your own copy of the game.
 
@@ -169,7 +169,18 @@ the GitHub Actions workflow and the technical design.
 
 ## Credits
 
-See [`docs/development.md`](docs/development.md#credits) for the projects and research this mod
-is based on.
+- [VISE](https://github.com/letilav0/VISE) — plugin runtime, public SDK, function hooks,
+  keyboard events, logging and HUD overlay.
+- [protagonist-swap-mod](https://github.com/Sweet-Victory/protagonist-swap-mod) — hook and
+  UI patterns used as a reference while building this mod.
+- [VI-FirstPerson](https://github.com/erfet/VI-FirstPerson) (MIT) — requested-mode switching,
+  final-frame FOV hook and guard.
+- the `first_person_native` plugin (MIT) — original camera-field offsets and RVAs.
+- [Kerosene](https://github.com/ACDevkit/Kerosene) (MIT) — cross-check for the first-person
+  camera state machine.
+- larp's `vehicle` module (GPL-3.0-or-later) — vehicle-seat component read.
+
+See [`docs/development.md`](docs/development.md#credits) and
+[`docs/exploration.md`](docs/exploration.md) for more detail.
 
 This mod is licensed under **GPL-3.0-or-later** (see `LICENSE`).
