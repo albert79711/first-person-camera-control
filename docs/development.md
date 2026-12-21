@@ -116,9 +116,8 @@ The script exits non-zero on any configure/build/test failure and prints the art
 
 `scripts/package_release.py` verifies the built `.asi` and creates:
 
-- `dist/first-person-camera-control.asi` — raw Windows plugin
-- `dist/first-person-camera-control-<version>-windows-x64.zip` — plugin plus README, LICENSE,
-  screenshot, docs and release notes
+- `dist/first-person-camera-control-<version>-windows-x64.zip` — drop-in zip containing only
+  `plugins/first-person-camera-control.asi`
 - `dist/SHA256SUMS.txt`
 
 ```bash

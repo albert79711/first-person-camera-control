@@ -34,7 +34,10 @@ No game files are included. You need your own copy of the game.
 
 ## Install
 
-1. Put `first-person-camera-control.asi` into the runner's `plugins/` folder.
+1. Download `first-person-camera-control-<version>-windows-x64.zip` from the releases page and
+   extract it into the runner's root folder. The zip contains only
+   `plugins/first-person-camera-control.asi`. If you built the plugin yourself, copy
+   `first-person-camera-control.asi` into the runner's `plugins/` folder instead.
 2. Start the game and load a save.
 3. Tap **F3** to toggle first person. Hold **F3** for about half a second to open the camera menu.
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Package release assets for First Person Camera Control.
 
-Builds a clean release zip from the built .asi and documentation, copies the raw
-.asi alongside it, verifies the PE exports/imports, and writes SHA256SUMS.txt.
+Builds a clean drop-in VISE release zip (plugins/first-person-camera-control.asi),
+verifies the PE exports/imports, and writes SHA256SUMS.txt.
 """
 
 from __future__ import annotations
@@ -58,7 +58,8 @@ def sha256_file(path: Path) -> str:
 def add_tree_to_zip(zip_file: zipfile.ZipFile, source: Path, arc_root: str) -> None:
     entries = sorted(p for p in source.rglob("*") if p.is_file())
     for path in entries:
-        arcname = f"{arc_root}/{path.relative_to(source).as_posix()}"
+        relative = path.relative_to(source).as_posix()
+        arcname = f"{arc_root}/{relative}" if arc_root else relative
         zip_file.write(path, arcname)
 
 
@@ -124,46 +125,29 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     zip_path = out_dir / zip_name
     sums_path = out_dir / "SHA256SUMS.txt"
 
-    package_docs = [
-        "README.md",
-        "LICENSE",
-        "screenshot.png",
-        "docs/development.md",
-        "docs/exploration.md",
-        "RELEASE_NOTES.md",
-    ]
-
     with tempfile.TemporaryDirectory(prefix="fpcc-package-") as temp_dir:
-        staging = Path(temp_dir) / PLUGIN_STEM
-        staging.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(artifact, staging / f"{PLUGIN_STEM}.asi")
-        for relative in package_docs:
-            source = ROOT / relative
-            if not source.is_file():
-                if relative == "screenshot.png":
-                    continue
-                fail(f"required package file is missing: {source}")
-            destination = staging / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, destination)
+        staging = Path(temp_dir)
+        plugin_dir = staging / "plugins"
+        plugin_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(artifact, plugin_dir / f"{PLUGIN_STEM}.asi")
 
         if zip_path.exists():
             zip_path.unlink()
         with zipfile.ZipFile(
             zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
         ) as archive:
-            add_tree_to_zip(archive, staging, PLUGIN_STEM)
+            add_tree_to_zip(archive, staging, "")
 
-    shutil.copy2(artifact, raw_asi)
-    assets = [raw_asi, zip_path]
-    sums_lines: List[str] = []
-    for asset in sorted(assets, key=lambda p: p.name):
-        sums_lines.append(f"{sha256_file(asset)}  {asset.name}\n")
+    # Remove stale raw .asi from older packaging runs so dist/ only has the zip and checksums.
+    if raw_asi.exists():
+        raw_asi.unlink()
+
+    sums_lines: List[str] = [f"{sha256_file(zip_path)}  {zip_path.name}\n"]
     sums_path.write_text("".join(sums_lines), encoding="utf-8")
 
     print(f"packaged version: {version}")
-    for asset in [*assets, sums_path]:
-        print(f"asset: {asset}")
+    print(f"asset: {zip_path}")
+    print(f"asset: {sums_path}")
     return 0
 
 
