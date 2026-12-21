@@ -207,7 +207,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     generator = args.generator
     if generator is None:
         if os.name == "nt":
-            generator = "Visual Studio 17 2022"
+            if shutil.which("ninja") and shutil.which("cl"):
+                generator = "Ninja"
+            else:
+                generator = "Visual Studio 17 2022"
         elif shutil.which("ninja"):
             generator = "Ninja"
         else:

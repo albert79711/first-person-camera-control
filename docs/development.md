@@ -102,7 +102,7 @@ Useful options:
 | `--build-dir PATH` | Build directory (default `build`). |
 | `--config NAME` | Configuration (default `Release`). |
 | `--vise-sdk PATH` | Path to `sdk/include` (default tries `../VISE/sdk/include`). |
-| `--generator NAME` | CMake generator (default: Ninja if available on Linux, Visual Studio on Windows). |
+| `--generator NAME` | CMake generator (default: Ninja when available with a compiler in PATH, otherwise Visual Studio on Windows / Unix Makefiles). |
 | `--arch NAME` | Architecture for Visual Studio generators (default `x64`). |
 | `--toolchain PATH` | `CMAKE_TOOLCHAIN_FILE`. |
 | `--cmake-arg KEY=VALUE` | Extra CMake variable; may be repeated. |
