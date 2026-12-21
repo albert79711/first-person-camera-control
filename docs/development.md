@@ -112,12 +112,40 @@ Useful options:
 
 The script exits non-zero on any configure/build/test failure and prints the artifact path.
 
+## Release packaging
+
+`scripts/package_release.py` verifies the built `.asi` and creates:
+
+- `dist/first-person-camera-control.asi` — raw Windows plugin
+- `dist/first-person-camera-control-<version>-windows-x64.zip` — plugin plus README, LICENSE,
+  screenshot, docs and release notes
+- `dist/SHA256SUMS.txt`
+
+```bash
+python3 scripts/package_release.py \
+  --artifact build/modules/first-person-camera-control.asi \
+  --tag 0.8.0 \
+  --out-dir dist
+```
+
+The tag must match the version in `CMakeLists.txt` and `src/plugin.cpp`.
+
 ## GitHub Actions
 
 `.github/workflows/ci.yml` runs the build and tests on `ubuntu-latest` and `windows-latest`.
 It checks out `letilav0/VISE` into a sibling `VISE` directory and passes its
 `sdk/include` path to `scripts/build.py`. On Windows it also verifies that the built `.asi`
 exports `vise_plugin_init` and `vise_plugin_shutdown` and imports only `KERNEL32.dll`.
+
+`.github/workflows/release.yml` runs on version tags (`0.8.0`, `0.9.0`, ...) or by manual
+`workflow_dispatch` with an existing tag. It builds and tests on Windows, packages the release
+assets, updates `RELEASE_NOTES.md` as the release body, and creates or updates the GitHub release.
+To publish a release:
+
+```bash
+git tag -a 0.8.0 -m "First Person Camera Control 0.8.0"
+git push origin 0.8.0
+```
 
 ## Source layout
 
@@ -146,6 +174,7 @@ tests/
   first_person_camera_control_tests.cpp   offline unit tests
 scripts/
   build.py              cross-platform configure/build/test helper
+  package_release.py    release asset verifier and packager
 docs/
   exploration.md        original reverse-engineering notes
   development.md        this file

@@ -4,3 +4,4 @@
 /first-person-camera-control.ini
 /__pycache__/
 *.pyc
+/dist/
