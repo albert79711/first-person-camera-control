@@ -1,5 +1,11 @@
 # Exploration notes: first person, FOV, and the reflection body
 
+> **Historical note:** these notes cover the research behind the mod and the original Rust
+> prototype. The current **First Person Camera Control** VISE plugin (`src/`) hooks the camera
+> component update entry at RVA `0x042240E0` and the final frame copy entry at RVA `0x053AF8B0`
+> instead of patching the mid-function stores; the behavior and offsets described below still
+> apply. See [`development.md`](development.md) for the current architecture.
+
 Build: `game_scarlett_master.exe` 1.0.2.1 (PE timestamp `0x6AF783D4`, image size
 `0x0B06D000`). All RVAs below are for that build only.
 
