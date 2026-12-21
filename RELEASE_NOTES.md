@@ -1,9 +1,15 @@
-# First Person Camera Control 0.8.0
+# First Person Camera Control 0.8.1
 
-This is the first VISE-based release of the mod, renamed from the older standalone build to
-**First Person Camera Control**.
+This patch release fixes the release package layout after the first VISE-based 0.8.0 release.
+The mod was renamed from the older standalone build to **First Person Camera Control**.
 
-## What's new
+## What's changed in 0.8.1
+
+- The release zip now contains only `plugins/first-person-camera-control.asi` as a drop-in VISE
+  plugin layout.
+- Removed the duplicate standalone `.asi` release asset; `SHA256SUMS.txt` covers the release zip.
+
+## Features from 0.8.0
 
 - Native VISE plugin: `first-person-camera-control.asi`.
 - Uses VISE function hooks, keyboard events, logging and the HUD overlay instead of a separate
@@ -22,7 +28,7 @@ This is the first VISE-based release of the mod, renamed from the older standalo
 
 ## Install
 
-1. Download `first-person-camera-control-0.8.0-windows-x64.zip`.
+1. Download `first-person-camera-control-0.8.1-windows-x64.zip`.
 2. Extract it into the runner's root folder. The zip contains only
    `plugins/first-person-camera-control.asi`, so the plugin lands in the right place.
 3. Start the game and load a save.

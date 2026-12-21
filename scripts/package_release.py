@@ -73,7 +73,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--tag",
         default=None,
-        help="release tag (for example 0.8.0); defaults to the project version",
+        help="release tag (for example 0.8.1); defaults to the project version",
     )
     parser.add_argument(
         "--out-dir",

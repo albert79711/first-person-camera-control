@@ -36,7 +36,7 @@
 namespace {
 
 constexpr const char* kPluginName = "first-person-camera-control";
-constexpr const char* kPluginVersion = "0.8.0";
+constexpr const char* kPluginVersion = "0.8.1";
 
 using ComponentUpdateFn = void* (*)(void*);
 using FrameCopyFn = void (*)(void*, void*);
