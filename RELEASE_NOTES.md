@@ -22,9 +22,9 @@ This is the first VISE-based release of the mod, renamed from the older standalo
 
 ## Install
 
-1. Download `first-person-camera-control-0.8.0-windows-x64.zip` and extract it, or download
-   `first-person-camera-control.asi` directly.
-2. Copy `first-person-camera-control.asi` into the runner's `plugins/` folder.
+1. Download `first-person-camera-control-0.8.0-windows-x64.zip`.
+2. Extract it into the runner's root folder. The zip contains only
+   `plugins/first-person-camera-control.asi`, so the plugin lands in the right place.
 3. Start the game and load a save.
 4. Tap **F3** to toggle first person. Hold **F3** for about half a second to open the camera menu.
 

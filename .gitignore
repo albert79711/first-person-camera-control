@@ -2,6 +2,6 @@
 /first-person.ini
 /first-person.log
 /first-person-camera-control.ini
-/__pycache__/
+__pycache__/
 *.pyc
 /dist/

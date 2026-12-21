@@ -52,7 +52,6 @@ jobs:
           $tag = "${{ github.event.inputs.tag || github.ref_name }}"
           $title = "First Person Camera Control $tag"
           $assets = @(
-            "dist/first-person-camera-control.asi",
             (Get-ChildItem "dist" -Filter "first-person-camera-control-*-windows-x64.zip" | Select-Object -ExpandProperty FullName),
             "dist/SHA256SUMS.txt"
           )
@@ -71,6 +70,5 @@ jobs:
         with:
           name: first-person-camera-control-release
           path: |
-            dist/first-person-camera-control.asi
             dist/first-person-camera-control-*-windows-x64.zip
             dist/SHA256SUMS.txt
