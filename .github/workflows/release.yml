@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "[0-9]*.[0-9]*.[0-9]*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (for example 0.8.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  windows-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+          fetch-depth: 0
+      - name: Check out VISE SDK headers
+        uses: actions/checkout@v4
+        with:
+          repository: letilav0/VISE
+          path: _deps/VISE
+      - name: Set up MSVC developer environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Build, test and verify
+        run: python scripts/build.py --build-dir build --config Release --generator Ninja --vise-sdk _deps/VISE/sdk/include
+      - name: Package release assets
+        run: >
+          python scripts/package_release.py
+          --artifact build/modules/first-person-camera-control.asi
+          --tag "${{ github.event.inputs.tag || github.ref_name }}"
+          --out-dir dist
+      - name: Create or update GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Get-Variable -Name PSNativeCommandUseErrorActionPreference -ErrorAction SilentlyContinue) {
+            $PSNativeCommandUseErrorActionPreference = $false
+          }
+          $tag = "${{ github.event.inputs.tag || github.ref_name }}"
+          $title = "First Person Camera Control $tag"
+          $assets = @(
+            "dist/first-person-camera-control.asi",
+            (Get-ChildItem "dist" -Filter "first-person-camera-control-*-windows-x64.zip" | Select-Object -ExpandProperty FullName),
+            "dist/SHA256SUMS.txt"
+          )
+          & gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            & gh release edit $tag --title $title --notes-file RELEASE_NOTES.md
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & gh release upload $tag @assets --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            & gh release create $tag @assets --title $title --notes-file RELEASE_NOTES.md --verify-tag
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Upload release assets as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-person-camera-control-release
+          path: |
+            dist/first-person-camera-control.asi
+            dist/first-person-camera-control-*-windows-x64.zip
+            dist/SHA256SUMS.txt
